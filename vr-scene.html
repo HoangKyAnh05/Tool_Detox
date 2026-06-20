@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>AuraMind VR Space - Không gian thiền định</title>
+    <!-- A-Frame Library -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <!-- A-Frame Environment Component -->
+    <script src="https://unpkg.com/aframe-environment-component@1.3.3/dist/aframe-environment-component.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; }
+        .vr-instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px;
+            pointer-events: none;
+            z-index: 1000;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body>
+    <div class="vr-instructions">
+        Kéo thả chuột để quay 360° | Tập trung vào quả cầu phát sáng và thở theo nhịp co giãn của nó.
+    </div>
+
+    <a-scene embedded vr-mode-ui="enabled: true">
+        <!-- Calming Environment: Dream Preset -->
+        <a-entity environment="preset: dream; skyType: gradient; skyColor: #130a1c; horizonColor: #4a1d6d; groundColor: #12091a; groundColor2: #1c0e29; dressing: arches; dressingAmount: 6; dressingColor: #5d258c; grid: none; active: true; playArea: 1"></a-entity>
+
+        <!-- Dynamic Ambient Light Modulations -->
+        <a-light type="ambient" color="#3f2b96" intensity="0.6"></a-light>
+        <a-light type="directional" color="#00f2fe" intensity="0.8" position="-2 4 2"></a-light>
+
+        <!-- Glowing Central Breathing Sphere -->
+        <!-- Pulsates dynamically: scale scales up to 1.6 in 4s (inhale), holds for 4s, scales down to 1.0 in 4s (exhale) -->
+        <!-- We use combined animations for a smooth 12-second box breathing style cycle -->
+        <a-sphere position="0 1.6 -4" 
+                  radius="0.8" 
+                  color="#2dd4bf" 
+                  material="roughness: 0.1; metalness: 0.1; opacity: 0.85; emissive: #0d9488; emissiveIntensity: 1.2"
+                  animation__scale="property: scale; from: 1 1 1; to: 1.8 1.8 1.8; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"
+                  animation__color="property: material.color; from: #2dd4bf; to: #a78bfa; dur: 8000; dir: alternate; loop: true; easing: easeInOutQuad"
+                  animation__emissive="property: material.emissive; from: #0d9488; to: #6d28d9; dur: 8000; dir: alternate; loop: true; easing: easeInOutQuad">
+        </a-sphere>
+
+        <!-- Ring details around breathing sphere -->
+        <a-ring position="0 1.6 -4" 
+                rotation="90 0 0" 
+                radius-inner="2.0" 
+                radius-outer="2.05" 
+                color="#a78bfa"
+                material="opacity: 0.6; emissive: #a78bfa; emissiveIntensity: 0.5"
+                animation="property: rotation; to: 90 360 0; dur: 20000; loop: true; easing: linear">
+        </a-ring>
+
+        <a-ring position="0 1.6 -4" 
+                rotation="45 45 0" 
+                radius-inner="2.4" 
+                radius-outer="2.43" 
+                color="#2dd4bf"
+                material="opacity: 0.4; emissive: #2dd4bf; emissiveIntensity: 0.3"
+                animation="property: rotation; to: 45 45 360; dur: 30000; loop: true; easing: linear">
+        </a-ring>
+
+        <!-- Floating meditative particles/cubes drifting slowly -->
+        <a-entity position="0 0 0">
+            <!-- Left particle -->
+            <a-box position="-2.5 1.8 -3" scale="0.15 0.15 0.15" color="#a78bfa" material="opacity: 0.7; emissive: #a78bfa"
+                   animation="property: position; to: -2.5 2.2 -3; dur: 3500; dir: alternate; loop: true; easing: easeInOutSine"
+                   animation__rot="property: rotation; to: 360 360 0; dur: 8000; loop: true; easing: linear"></a-box>
+            <!-- Right particle -->
+            <a-box position="2.5 1.2 -3" scale="0.1 0.1 0.1" color="#2dd4bf" material="opacity: 0.7; emissive: #2dd4bf"
+                   animation="property: position; to: 2.5 1.5 -3; dur: 4500; dir: alternate; loop: true; easing: easeInOutSine"
+                   animation__rot="property: rotation; to: 0 360 360; dur: 10000; loop: true; easing: linear"></a-box>
+            <!-- High particle -->
+            <a-box position="0.5 3 -2" scale="0.08 0.08 0.08" color="#f59e0b" material="opacity: 0.6; emissive: #f59e0b"
+                   animation="property: position; to: 0.5 3.3 -2; dur: 3000; dir: alternate; loop: true; easing: easeInOutSine"
+                   animation__rot="property: rotation; to: 360 0 360; dur: 12000; loop: true; easing: linear"></a-box>
+        </a-entity>
+
+        <!-- Camera Rig -->
+        <a-entity id="rig" position="0 0 0">
+            <a-camera look-controls="pointerLockEnabled: false" wasd-controls="enabled: false">
+                <!-- Soft screen vignette color filter -->
+                <a-entity cursor="fuse: false" position="0 0 -1"></a-entity>
+            </a-camera>
+        </a-entity>
+    </a-scene>
+</body>
+</html>

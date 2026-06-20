@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraMind - Nền tảng Trị liệu Sức khỏe Tâm thần AI Cá nhân hóa</title>
+    
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sóng nền động tạo cảm giác thư thái (Background Ambient Orbs) -->
+    <div class="ambient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Thanh cảnh báo khẩn cấp (Crisis Alert Bar) -->
+    <div id="crisis-alert-bar" class="crisis-alert-bar hidden">
+        <div class="alert-content">
+            <i data-lucide="alert-triangle" class="icon-pulse"></i>
+            <span><strong>CẢNH BÁO TÂM LÝ:</strong> Hệ thống AI phát hiện các dấu hiệu căng thẳng cực độ hoặc khủng hoảng tâm lý. Chúng tôi khuyên bạn nên kết nối ngay với chuyên gia hoặc liên hệ Đường dây nóng Hỗ trợ Khủng hoảng: <strong>1900 9090</strong> (Miễn phí 24/7).</span>
+        </div>
+        <button class="btn-alert-close" onclick="closeCrisisAlert()">&times;</button>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <span class="logo-inner"></span>
+                </div>
+                <h1 class="brand-title">AuraMind</h1>
+                <span class="brand-badge">AI Platform</span>
+            </div>
+
+            <!-- Profile Quick Widget -->
+            <div class="user-profile-widget">
+                <div class="profile-avatar-container">
+                    <img id="header-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="Avatar User" class="profile-avatar">
+                    <span class="status-indicator online"></span>
+                </div>
+                <div class="profile-info">
+                    <h3 id="profile-widget-name">Nguyễn Minh</h3>
+                    <div class="gamification-status">
+                        <span class="user-level" id="user-level-badge">Cấp 2</span>
+                        <span class="user-xp" id="user-xp-text">350 / 500 XP</span>
+                    </div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar" id="user-xp-bar" style="width: 70%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Bảng điều khiển</span>
+                </button>
+                <button class="nav-item" data-tab="journal">
+                    <i data-lucide="book-open"></i>
+                    <span>Nhật ký cảm xúc</span>
+                </button>
+                <button class="nav-item" data-tab="wearable">
+                    <i data-lucide="watch"></i>
+                    <span>Đồng bộ thiết bị</span>
+                </button>
+                <button class="nav-item" data-tab="therapy">
+                    <i data-lucide="brain-circuit"></i>
+                    <span>Trị liệu & Bài tập</span>
+                </button>
+                <button class="nav-item" data-tab="chatbot">
+                    <i data-lucide="message-square-heart"></i>
+                    <span>Trợ lý Aura Chat</span>
+                </button>
+                <button class="nav-item" data-tab="vr-space">
+                    <i data-lucide="glasses"></i>
+                    <span>Không gian VR</span>
+                </button>
+                <button class="nav-item" data-tab="professionals">
+                    <i data-lucide="users-round"></i>
+                    <span>Kết nối Chuyên gia</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-theme-toggle" id="theme-toggle">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon hidden"></i>
+                    <span id="theme-text">Chế độ tối</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-search">
+                    <h2 id="page-title">Chào buổi sáng, Minh</h2>
+                    <p id="page-subtitle" class="header-welcome-msg">Hôm nay AI của bạn ghi nhận trạng thái bình yên. Hãy duy trì nhé!</p>
+                </div>
+                <div class="header-actions">
+                    <div class="quick-stat">
+                        <i data-lucide="activity" class="stat-icon-heart text-teal"></i>
+                        <div>
+                            <span class="stat-val" id="quick-hr">72 bpm</span>
+                            <span class="stat-lbl">Nhịp tim</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <i data-lucide="moon" class="stat-icon-sleep text-indigo"></i>
+                        <div>
+                            <span class="stat-val" id="quick-sleep">7.5 giờ</span>
+                            <span class="stat-lbl">Giấc ngủ</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <i data-lucide="award" class="stat-icon-badge text-violet"></i>
+                        <div>
+                            <span class="stat-val" id="quick-badges">3 / 8</span>
+                            <span class="stat-lbl">Huy hiệu</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Screen: Bảng điều khiển (Dashboard) -->
+            <section class="tab-screen active" id="screen-dashboard">
+                <div class="dashboard-grid">
+                    <!-- Column 1: AI Health Score & Metrics -->
+                    <div class="grid-item span-2 accent-card">
+                        <div class="ai-analysis-header">
+                            <div class="title-with-spark">
+                                <i data-lucide="sparkles" class="text-violet animate-spark"></i>
+                                <h3>Đánh giá Trạng thái Tâm thần AI</h3>
+                            </div>
+                            <span class="badge-status-green" id="dashboard-stress-level">Mức Stress: Thấp</span>
+                        </div>
+                        <div class="ai-score-row">
+                            <div class="gauge-container">
+                                <div class="gauge-svg-wrap">
+                                    <svg viewBox="0 0 100 100" class="progress-gauge">
+                                        <circle cx="50" cy="50" r="40" class="gauge-bg"></circle>
+                                        <circle cx="50" cy="50" r="40" class="gauge-fill" id="dashboard-health-gauge" style="stroke-dasharray: 251; stroke-dashoffset: 75;"></circle>
+                                    </svg>
+                                    <div class="gauge-text">
+                                        <span class="gauge-num" id="dashboard-health-score">78</span>
+                                        <span class="gauge-lbl">Chỉ số Bình yên</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ai-insights">
+                                <h4 class="insight-title">Phân tích chuyên sâu từ AI:</h4>
+                                <ul class="insight-list" id="dashboard-insights">
+                                    <li>Mức độ căng thẳng giảm 12% so với tuần trước nhờ thời gian thiền định tăng.</li>
+                                    <li>Nhịp tim biến thiên (HRV) ở trạng thái tốt (65ms), chứng tỏ hệ thần kinh phục hồi tốt.</li>
+                                    <li>Nhật ký ghi nhận cảm xúc tích cực tăng, tuy nhiên có chút lo âu nhẹ vào tối thứ Tư.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Quick Recommendations -->
+                    <div class="grid-item span-1 glass-card">
+                        <h3 class="card-title"><i data-lucide="compass" class="text-teal mr-2"></i>AI Đề xuất Hôm nay</h3>
+                        <div class="recommendations-container" id="dashboard-recommendations">
+                            <!-- Dynamic recommendations will render here -->
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Charts for Mood & Stress Trends -->
+                    <div class="grid-item span-2 glass-card">
+                        <div class="card-header-flex">
+                            <h3 class="card-title"><i data-lucide="trending-up" class="text-violet mr-2"></i>Biểu đồ Xu hướng Sức khỏe</h3>
+                            <div class="chart-controls">
+                                <button class="btn-pill active" onclick="switchChart('mood')">Tâm trạng</button>
+                                <button class="btn-pill" onclick="switchChart('stress')">Mức Stress</button>
+                            </div>
+                        </div>
+                        <div class="chart-canvas-container">
+                            <canvas id="health-chart" width="700" height="280"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 Column 2: Gamification Achievements -->
+                    <div class="grid-item span-1 glass-card">
+                        <h3 class="card-title"><i data-lucide="trophy" class="text-yellow mr-2"></i>Thành tích & Huy hiệu</h3>
+                        <div class="badge-shelf" id="badge-shelf">
+                            <!-- Badges rendered dynamically -->
+                        </div>
+                        <div class="daily-challenges">
+                            <h4 class="sub-title-small">Nhiệm vụ hàng ngày</h4>
+                            <div class="challenge-item">
+                                <input type="checkbox" id="chk-chal-1" checked disabled>
+                                <label for="chk-chal-1">Ghi nhật ký tâm trạng hôm nay (+50 XP)</label>
+                            </div>
+                            <div class="challenge-item">
+                                <input type="checkbox" id="chk-chal-2" id="challenge-breathing">
+                                <label for="chk-chal-2" id="lbl-chal-2">Thực hành hít thở sâu 5 phút (+100 XP)</label>
+                            </div>
+                            <div class="challenge-item">
+                                <input type="checkbox" id="chk-chal-3" id="challenge-cbt">
+                                <label for="chk-chal-3" id="lbl-chal-3">Hoàn thành 1 bài tập CBT (+150 XP)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Nhật ký cảm xúc (Journaling) -->
+            <section class="tab-screen" id="screen-journal">
+                <div class="screen-layout-split">
+                    <!-- Left: Form -->
+                    <div class="glass-card flex-1">
+                        <h3 class="card-title"><i data-lucide="pen-tool" class="text-violet mr-2"></i>Ghi nhật ký mới</h3>
+                        <form id="journal-form" class="space-y-4">
+                            <div class="form-group-row">
+                                <div class="form-group flex-1">
+                                    <label class="form-label">Loại Nhật ký</label>
+                                    <div class="radio-pill-group">
+                                        <label class="radio-pill">
+                                            <input type="radio" name="entry_type" value="emotion" checked>
+                                            <span><i data-lucide="smile"></i> Cảm xúc</span>
+                                        </label>
+                                        <label class="radio-pill">
+                                            <input type="radio" name="entry_type" value="behavior">
+                                            <span><i data-lucide="zap"></i> Hành vi</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label class="form-label" id="lbl-score">Điểm số cảm xúc: <span id="val-score" class="text-violet font-bold">7</span></label>
+                                    <div class="slider-mood-wrap">
+                                        <input type="range" id="emotion-score" min="1" max="10" value="7" class="slider-premium">
+                                        <div class="slider-emoji" id="slider-emoji">😊</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Hôm nay thế nào? Ghi chép câu chuyện của bạn...</label>
+                                <textarea id="journal-content" class="textarea-premium" rows="5" placeholder="Hôm nay tôi đã gặp một chút áp lực từ công việc nhưng sau đó đã thư giãn..." required></textarea>
+                            </div>
+
+                            <!-- Triggers and tags wrapper -->
+                            <div class="form-group-row">
+                                <div class="form-group flex-1">
+                                    <label class="form-label">Các yếu tố kích hoạt (Triggers)</label>
+                                    <div class="tag-selector-pool" id="trigger-pool">
+                                        <span class="tag-pill" data-val="Công việc">Công việc</span>
+                                        <span class="tag-pill" data-val="Gia đình">Gia đình</span>
+                                        <span class="tag-pill" data-val="Bạn bè">Bạn bè</span>
+                                        <span class="tag-pill" data-val="Sức khỏe">Sức khỏe</span>
+                                        <span class="tag-pill" data-val="Tài chính">Tài chính</span>
+                                        <span class="tag-pill" data-val="Thời tiết">Thời tiết</span>
+                                    </div>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label class="form-label">Gắn thẻ phân loại (Tags)</label>
+                                    <div class="tag-selector-pool" id="tag-pool">
+                                        <span class="tag-pill" data-val="stress">Stress</span>
+                                        <span class="tag-pill" data-val="vui vẻ">Vui vẻ</span>
+                                        <span class="tag-pill" data-val="lo lắng">Lo lắng</span>
+                                        <span class="tag-pill" data-val="mệt mỏi">Mệt mỏi</span>
+                                        <span class="tag-pill" data-val="bình yên">Bình yên</span>
+                                        <span class="tag-pill" data-val="tức giận">Tức giận</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit-premium">
+                                <i data-lucide="sparkles"></i> Lưu Nhật ký & AI Phân tích
+                            </button>
+                        </form>
+
+                        <div class="feedback-periodical mt-6">
+                            <h4 class="sub-title-small"><i data-lucide="clipboard-list" class="text-teal mr-2"></i>Khảo sát định kỳ (Đánh giá mức lo âu GAD-7)</h4>
+                            <p class="text-xs text-muted mb-3">AI sử dụng các câu hỏi chuẩn lâm sàng để hiểu sâu hơn về xu hướng tâm trạng dài hạn của bạn.</p>
+                            <button class="btn-secondary-outline" onclick="openAssessmentModal()">Bắt đầu khảo sát nhanh (2 phút)</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: History -->
+                    <div class="glass-card flex-1 max-height-container">
+                        <div class="card-header-flex">
+                            <h3 class="card-title"><i data-lucide="history" class="text-teal mr-2"></i>Lịch sử Nhật ký</h3>
+                            <button class="btn-text-only" onclick="clearAllJournals()"><i data-lucide="trash-2"></i> Xóa hết</button>
+                        </div>
+                        <div class="journal-history-list" id="journal-history-list">
+                            <!-- Journals rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Đồng bộ thiết bị đeo (Wearable) -->
+            <section class="tab-screen" id="screen-wearable">
+                <div class="glass-card max-w-4xl mx-auto">
+                    <h3 class="card-title"><i data-lucide="watch" class="text-violet mr-2"></i>Tích hợp & Đồng bộ Thiết bị thông minh</h3>
+                    <p class="card-desc">Kết nối Garmin, Fitbit hoặc Apple Watch của bạn để AI phân tích mối tương quan giữa sức khỏe thể chất (nhịp tim, giấc ngủ, vận động) và sức khỏe tinh thần của bạn.</p>
+
+                    <div class="wearable-selection-row">
+                        <div class="device-card active" data-device="garmin">
+                            <div class="device-icon-wrap garmin">▲</div>
+                            <h4>Garmin Health</h4>
+                            <p class="device-status">Đã kết nối</p>
+                        </div>
+                        <div class="device-card" data-device="fitbit">
+                            <div class="device-icon-wrap fitbit">◆</div>
+                            <h4>Fitbit App</h4>
+                            <p class="device-status">Sẵn sàng kết nối</p>
+                        </div>
+                        <div class="device-card" data-device="applewatch">
+                            <div class="device-icon-wrap apple">🍏</div>
+                            <h4>Apple Health</h4>
+                            <p class="device-status">Sẵn sàng kết nối</p>
+                        </div>
+                    </div>
+
+                    <div class="sync-action-box">
+                        <div class="sync-status-info">
+                            <span class="sync-time">Lần đồng bộ cuối: <strong id="last-sync-time">Hôm nay, 08:30 sáng</strong></span>
+                            <span class="sync-data-meta">Nguồn dữ liệu: <strong>Garmin Venu 3</strong></span>
+                        </div>
+                        <button class="btn-sync-premium" id="btn-sync-wearable">
+                            <i data-lucide="refresh-cw" id="sync-icon"></i> Đồng bộ ngay bây giờ
+                        </button>
+                    </div>
+
+                    <!-- Syncing animation loader -->
+                    <div id="sync-loading" class="sync-loading-overlay hidden">
+                        <div class="sync-spinner-box">
+                            <div class="spinner-circle"></div>
+                            <div class="spinner-logo">▲</div>
+                            <p class="sync-loading-text">Đang kết nối qua Secure API...</p>
+                            <p class="sync-loading-subtext">Đang tải nhịp tim, dữ liệu giấc ngủ và chỉ số HRV của bạn...</p>
+                        </div>
+                    </div>
+
+                    <!-- Synced Data Visualization -->
+                    <div class="synced-data-preview grid-item" style="margin-top: 2rem;">
+                        <h4 class="sub-title-small"><i data-lucide="bar-chart-3" class="text-teal mr-2"></i>Dữ liệu thể chất 24 giờ qua</h4>
+                        <div class="data-pulse-grid">
+                            <div class="pulse-card">
+                                <div class="pulse-card-header">
+                                    <span class="pulse-title">Biến thiên Nhịp tim (HRV)</span>
+                                    <i data-lucide="heart" class="text-red"></i>
+                                </div>
+                                <div class="pulse-value"><span id="val-hrv">68</span> ms</div>
+                                <p class="pulse-desc text-green">▲ Khả năng hồi phục tốt</p>
+                            </div>
+                            <div class="pulse-card">
+                                <div class="pulse-card-header">
+                                    <span class="pulse-title">Thời gian ngủ sâu</span>
+                                    <i data-lucide="moon" class="text-indigo"></i>
+                                </div>
+                                <div class="pulse-value"><span id="val-deepsleep">2.1</span> giờ</div>
+                                <p class="pulse-desc text-yellow">● Đạt 28% tổng giấc ngủ</p>
+                            </div>
+                            <div class="pulse-card">
+                                <div class="pulse-card-header">
+                                    <span class="pulse-title">Hoạt động (Số bước)</span>
+                                    <i data-lucide="footprints" class="text-teal"></i>
+                                </div>
+                                <div class="pulse-value"><span id="val-steps">8,420</span></div>
+                                <p class="pulse-desc text-green">▲ Đạt mục tiêu hàng ngày</p>
+                            </div>
+                            <div class="pulse-card">
+                                <div class="pulse-card-header">
+                                    <span class="pulse-title">Nhịp tim nghỉ ngơi</span>
+                                    <i data-lucide="activity" class="text-red"></i>
+                                </div>
+                                <div class="pulse-value"><span id="val-restinghr">58</span> bpm</div>
+                                <p class="pulse-desc text-green">● Ổn định và khỏe mạnh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Trị liệu & Bài tập (Therapy) -->
+            <section class="tab-screen" id="screen-therapy">
+                <div class="therapy-layout">
+                    <!-- Library categories & list -->
+                    <div class="glass-card flex-2">
+                        <div class="card-header-flex">
+                            <h3 class="card-title"><i data-lucide="book-open" class="text-violet mr-2"></i>Thư viện Trị liệu & Thực hành</h3>
+                            <div class="category-tabs">
+                                <button class="btn-pill active" data-category="all">Tất cả</button>
+                                <button class="btn-pill" data-category="breathing">Hít thở</button>
+                                <button class="btn-pill" data-category="cbt">CBT (Nhận thức hành vi)</button>
+                                <button class="btn-pill" data-category="mindfulness">Chánh niệm</button>
+                            </div>
+                        </div>
+
+                        <div class="therapy-library-grid" id="therapy-library-grid">
+                            <!-- Loaded from JS dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Side interactive container: Focus exercise -->
+                    <div class="glass-card flex-1 side-exercise-container">
+                        <div id="exercise-breathing-player" class="exercise-player active-panel">
+                            <h3 class="card-title"><i data-lucide="wind" class="text-teal mr-2"></i>Bài tập Hít thở Nhịp nhàng</h3>
+                            <p class="card-desc mb-6">Thực hành thở bụng theo nhịp thở 4-4-4 (Box Breathing) để giảm bớt stress, làm dịu tâm trí tức thì.</p>
+                            
+                            <div class="breathing-visual-wrapper">
+                                <div class="breathing-circle-glow"></div>
+                                <div class="breathing-circle" id="breathing-circle">
+                                    <span class="breathing-phase" id="breathing-phase">Chuẩn bị</span>
+                                </div>
+                            </div>
+                            
+                            <div class="breathing-controls mt-6">
+                                <button class="btn-primary-gradient w-full" id="btn-breathing-start">
+                                    <i data-lucide="play"></i> Bắt đầu tập thở
+                                </button>
+                                <div class="sound-toggle-row mt-3">
+                                    <label class="switch-container">
+                                        <input type="checkbox" id="breathing-sound-toggle" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                    <span>Âm thanh thư giãn (Solfeggio 528Hz)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="exercise-cbt-tool" class="exercise-player hidden">
+                            <h3 class="card-title"><i data-lucide="scroll-text" class="text-violet mr-2"></i>Bảng ghi Suy nghĩ CBT</h3>
+                            <p class="card-desc">Thực hành tái cấu trúc nhận thức bằng cách phân tích và chuyển hóa các suy nghĩ tiêu cực.</p>
+                            
+                            <form id="cbt-thought-form" class="cbt-form-steps">
+                                <div class="cbt-step active" data-step="1">
+                                    <label class="form-label">Tình huống (Điều gì đã xảy ra?)</label>
+                                    <textarea id="cbt-situation" class="textarea-premium" rows="2" placeholder="Ví dụ: Sếp không phản hồi email đề xuất của tôi trong 4 giờ." required></textarea>
+                                    <button type="button" class="btn-primary-gradient btn-cbt-next mt-3">Tiếp tục <i data-lucide="arrow-right"></i></button>
+                                </div>
+                                <div class="cbt-step" data-step="2">
+                                    <label class="form-label">Suy nghĩ Tự động (Bạn nghĩ gì ngay lập tức?)</label>
+                                    <textarea id="cbt-thought" class="textarea-premium" rows="2" placeholder="Ví dụ: Mình đã làm sai điều gì đó, sếp ghét mình và mình có thể bị sa thải." required></textarea>
+                                    <button type="button" class="btn-primary-gradient btn-cbt-next mt-3">Tiếp tục <i data-lucide="arrow-right"></i></button>
+                                </div>
+                                <div class="cbt-step" data-step="3">
+                                    <label class="form-label">Nhận dạng Biến dạng Nhận thức (Chọn lỗi tư duy)</label>
+                                    <div class="cbt-distortions-grid">
+                                        <label class="checkbox-pill">
+                                            <input type="checkbox" name="distortion" value="Catastrophizing">
+                                            <span>Thảm kịch hóa</span>
+                                        </label>
+                                        <label class="checkbox-pill">
+                                            <input type="checkbox" name="distortion" value="Mind Reading">
+                                            <span>Đọc suy nghĩ</span>
+                                        </label>
+                                        <label class="checkbox-pill">
+                                            <input type="checkbox" name="distortion" value="All-or-Nothing">
+                                            <span>Trắng đen nhị phân</span>
+                                        </label>
+                                        <label class="checkbox-pill">
+                                            <input type="checkbox" name="distortion" value="Emotional Reasoning">
+                                            <span>Suy luận cảm xúc</span>
+                                        </label>
+                                    </div>
+                                    <button type="button" class="btn-primary-gradient btn-cbt-next mt-3">Tiếp tục <i data-lucide="arrow-right"></i></button>
+                                </div>
+                                <div class="cbt-step" data-step="4">
+                                    <label class="form-label">Phản hồi Thực tế (Cách nhìn khách quan hơn?)</label>
+                                    <textarea id="cbt-response" class="textarea-premium" rows="2" placeholder="Ví dụ: Sếp có thể đang bận họp hoặc xử lý việc gấp khác. Điều này không phản ánh năng lực của mình." required></textarea>
+                                    <button type="submit" class="btn-primary-gradient mt-3"><i data-lucide="sparkles"></i> Hoàn thành & AI chấm điểm</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Trợ lý Aura Chatbot (Chatbot) -->
+            <section class="tab-screen" id="screen-chatbot">
+                <div class="chatbot-container max-w-4xl mx-auto glass-card">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-avatar-wrap">
+                            <span class="chat-avatar-sparkle">✦</span>
+                            <div class="chat-avatar-circle">A</div>
+                        </div>
+                        <div>
+                            <h3>Trợ lý Aura</h3>
+                            <span class="chat-status"><span class="dot-blink"></span> Trực tuyến | Đang lắng nghe bạn</span>
+                        </div>
+                    </div>
+
+                    <!-- Chat Body -->
+                    <div class="chat-messages" id="chat-messages-container">
+                        <!-- Messages render dynamically -->
+                    </div>
+
+                    <!-- Chat Input -->
+                    <form id="chat-input-form" class="chat-input-area">
+                        <input type="text" id="chat-input" class="chat-input-field" placeholder="Nhắn tin với Aura (ví dụ: 'tôi cảm thấy lo lắng', 'hướng dẫn tôi hít thở')..." required autocomplete="off">
+                        <button type="submit" class="btn-chat-send">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Screen: Không gian VR (VR-Space) -->
+            <section class="tab-screen" id="screen-vr-space">
+                <div class="glass-card vr-wrapper">
+                    <div class="vr-header-overlay">
+                        <h3>Không gian Thiền định 3D VR Cá nhân hóa</h3>
+                        <p>Xoay chuột để quan sát xung quanh. Đeo kính VR/Cardboard để đắm chìm hoàn toàn vào không gian yên tĩnh.</p>
+                        <button class="btn-secondary-outline" id="btn-vr-maximize">
+                            <i data-lucide="maximize"></i> Xem Toàn màn hình
+                        </button>
+                    </div>
+                    <!-- Nhúng A-Frame qua iframe để đảm bảo tách biệt style hoàn toàn -->
+                    <iframe src="vr-scene.html" class="vr-iframe" id="vr-iframe"></iframe>
+                </div>
+            </section>
+
+            <!-- Screen: Kết nối Chuyên gia (Professionals) -->
+            <section class="tab-screen" id="screen-professionals">
+                <div class="glass-card mb-6">
+                    <h3 class="card-title"><i data-lucide="shield-alert" class="text-red mr-2"></i>Đường dây nóng Khủng hoảng & Hỗ trợ Khẩn cấp</h3>
+                    <p class="text-muted mb-4">Nếu bạn hoặc ai đó bạn biết đang có ý định tự hại hoặc gặp khủng hoảng nghiêm trọng, vui lòng liên hệ ngay với đường dây nóng miễn phí:</p>
+                    <div class="emergency-contact-box">
+                        <div class="emergency-item">
+                            <span class="emergency-number">1900 9090</span>
+                            <span class="emergency-label">Trung tâm Phòng ngừa Khủng hoảng Tâm lý Quốc gia</span>
+                        </div>
+                        <div class="emergency-item">
+                            <span class="emergency-number">115</span>
+                            <span class="emergency-label">Cấp cứu Y tế Toàn quốc</span>
+                        </div>
+                        <div class="emergency-item">
+                            <span class="emergency-number">(024) 3773 2265</span>
+                            <span class="emergency-label">Đường dây nóng Ngày Mai (Hỗ trợ trầm cảm)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3 class="card-title"><i data-lucide="users-round" class="text-teal mr-2"></i>Danh bạ Chuyên gia Tâm lý Đối tác</h3>
+                    <p class="text-muted mb-6">Tất cả chuyên gia trong hệ thống đều được xác minh chứng chỉ lâm sàng quốc tế và có trên 5 năm kinh nghiệm điều trị lo âu, trầm cảm và quản lý stress.</p>
+                    
+                    <div class="professionals-list-grid" id="professionals-list">
+                        <!-- Loaded from JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Khảo sát nhanh (Assessment Modal) -->
+    <div id="assessment-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card max-w-xl">
+            <div class="modal-header">
+                <h3>Đánh giá Mức độ Lo âu GAD-7</h3>
+                <button class="btn-close-modal" onclick="closeAssessmentModal()">&times;</button>
+            </div>
+            <form id="assessment-form">
+                <p class="text-sm text-muted mb-4">Trong 2 tuần qua, bạn thường bị làm phiền bởi những vấn đề nào sau đây?</p>
+                <div class="assessment-questions" id="assessment-questions-container">
+                    <!-- Questions load from JS -->
+                </div>
+                <div class="modal-footer mt-6">
+                    <button type="button" class="btn-secondary-outline" onclick="closeAssessmentModal()">Hủy</button>
+                    <button type="submit" class="btn-primary-gradient">Gửi đánh giá & Phân tích AI</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Đặt lịch chuyên gia (Booking Modal) -->
+    <div id="booking-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card max-w-md">
+            <div class="modal-header">
+                <h3>Đặt lịch tư vấn trực tuyến</h3>
+                <button class="btn-close-modal" onclick="closeBookingModal()">&times;</button>
+            </div>
+            <form id="booking-form" class="space-y-4">
+                <input type="hidden" id="booking-prof-id">
+                <div class="booking-summary-box">
+                    <img id="booking-prof-avatar" src="" alt="Avatar" class="avatar-small">
+                    <div>
+                        <h4 id="booking-prof-name">Bác sĩ...</h4>
+                        <p id="booking-prof-specialty" class="text-xs text-teal">Chuyên khoa lo âu</p>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Chọn Ngày hẹn</label>
+                    <input type="date" id="booking-date" class="input-premium" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Chọn Khung giờ</label>
+                    <select id="booking-time" class="select-premium" required>
+                        <option value="09:00 - 10:00">09:00 - 10:00</option>
+                        <option value="10:30 - 11:30">10:30 - 11:30</option>
+                        <option value="14:00 - 15:00">14:00 - 15:00</option>
+                        <option value="16:00 - 17:00">16:00 - 17:00</option>
+                        <option value="19:30 - 20:30">19:30 - 20:30</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ghi chú vấn đề của bạn (tùy chọn)</label>
+                    <textarea id="booking-notes" class="textarea-premium" rows="2" placeholder="Ví dụ: Tôi muốn tư vấn về chứng mất ngủ liên tục..."></textarea>
+                </div>
+
+                <div class="booking-price-row">
+                    <span>Phí tư vấn (60 phút):</span>
+                    <span class="price-value" id="booking-price">600,000 đ</span>
+                </div>
+
+                <button type="submit" class="btn-primary-gradient w-full">Thanh toán & Xác nhận lịch hẹn</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script imports -->
+    <script src="app.js"></script>
+    <script src="breathing-guide.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
